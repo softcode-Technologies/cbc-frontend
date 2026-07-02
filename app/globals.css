@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-navy-900 antialiased font-sans;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight text-navy-900;
+  }
+  a {
+    @apply transition-colors;
+  }
+  /* Accessible focus ring (WCAG 2.1 AA). Uses royal blue — a bright-yellow
+     ring would be near-invisible on white. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-navy-600 ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .prose-kwla p {
+    @apply mb-4 leading-relaxed text-navy-700;
+  }
+}
