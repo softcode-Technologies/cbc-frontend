@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "programmes": "Programmes",
+    "learn": "Learn",
+    "events": "Events",
+    "mentors": "Mentors",
+    "resources": "Resources",
+    "partners": "Partners",
+    "getInvolved": "Get Involved",
+    "contact": "Contact"
+  },
+  "header": {
+    "memberLogin": "Member login",
+    "register": "Register"
+  },
+  "footer": {
+    "explore": "Explore",
+    "stayConnected": "Stay connected",
+    "newsletter": "Join the newsletter →",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  },
+  "language": {
+    "label": "Language"
+  }
+}

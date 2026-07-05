@@ -18,12 +18,14 @@ import {
   myMentorshipRequests,
   type MentorshipRequest,
 } from "@/lib/mentorship";
+import { getProgress, type ProgressSummary } from "@/lib/courses";
 
 export default function DashboardPage() {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [registrations, setRegistrations] = useState<MyRegistration[]>([]);
   const [mentorships, setMentorships] = useState<MentorshipRequest[]>([]);
+  const [progress, setProgress] = useState<ProgressSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -33,14 +35,16 @@ export default function DashboardPage() {
     }
     (async () => {
       try {
-        const [u, regs, mreqs] = await Promise.all([
+        const [u, regs, mreqs, prog] = await Promise.all([
           me(),
           myRegistrations(),
           myMentorshipRequests().catch(() => []),
+          getProgress().catch(() => []),
         ]);
         setUser(u);
         setRegistrations(regs);
         setMentorships(mreqs);
+        setProgress(prog);
       } catch {
         router.replace("/login"); // token invalid/expired
       } finally {
@@ -139,6 +143,53 @@ export default function DashboardPage() {
             </ul>
           )}
 
+          {progress.length > 0 && (
+            <>
+              <h2 className="mt-12 text-xl font-bold">Your learning progress</h2>
+              <ul className="mt-4 grid gap-4">
+                {progress.map((p) => (
+                  <li
+                    key={p.slug}
+                    className="rounded-2xl border border-navy-100 bg-white p-4"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <Link
+                        href={`/learn/${p.slug}`}
+                        className="font-medium text-navy-900 hover:text-gold-600"
+                      >
+                        {p.title}
+                        {p.category && (
+                          <span className="block text-xs font-normal text-navy-500">
+                            {p.category}
+                          </span>
+                        )}
+                      </Link>
+                      <span className="whitespace-nowrap text-sm font-semibold text-navy-700">
+                        {p.percent}%
+                      </span>
+                    </div>
+                    <div
+                      className="mt-2 h-2 overflow-hidden rounded-full bg-navy-100"
+                      role="progressbar"
+                      aria-valuenow={p.percent}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`${p.title} progress`}
+                    >
+                      <div
+                        className="h-full rounded-full bg-gold-500"
+                        style={{ width: `${p.percent}%` }}
+                      />
+                    </div>
+                    <p className="mt-1 text-xs text-navy-500">
+                      {p.completed} of {p.total} lessons complete
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
             <div className="rounded-2xl border border-navy-100 bg-white p-6">
               <h3 className="text-lg font-bold">Continue learning</h3>
@@ -170,6 +221,24 @@ export default function DashboardPage() {
                 </Link>
               </div>
             </div>
+            {user?.role === "sponsor" && (
+              <div className="rounded-2xl border border-navy-100 bg-white p-6">
+                <h3 className="text-lg font-bold">Sponsorship</h3>
+                <p className="mt-1 text-sm text-navy-700">
+                  Manage your organisation&apos;s public listing on the partners
+                  page.
+                </p>
+                <div className="mt-4 flex gap-3">
+                  <Button href="/sponsor">Sponsor dashboard</Button>
+                  <Link
+                    href="/partners"
+                    className="inline-flex items-center rounded-md border border-navy-100 px-4 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50"
+                  >
+                    Partners page
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         </Container>
       </section>

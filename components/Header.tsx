@@ -6,11 +6,14 @@ import { usePathname } from "next/navigation";
 import { Container } from "./Container";
 import { Button } from "./Button";
 import { NotificationBell } from "./NotificationBell";
+import { LocaleSwitcher } from "./LocaleSwitcher";
+import { useTranslation } from "@/lib/i18n/I18nProvider";
 import { nav, site } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useTranslation();
 
   return (
     <header className="sticky top-0 z-50 border-b border-navy-100 bg-white/90 backdrop-blur">
@@ -46,22 +49,23 @@ export function Header() {
                     : "text-navy-700 hover:text-navy-900"
                 }`}
               >
-                {item.label}
+                {t(`nav.${item.key}`)}
               </Link>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <LocaleSwitcher />
           <NotificationBell />
           <Link
             href="/login"
             className="text-sm font-medium text-navy-700 hover:text-navy-900"
           >
-            Member login
+            {t("header.memberLogin")}
           </Link>
           <Button href="/events" variant="primary">
-            Register
+            {t("header.register")}
           </Button>
         </div>
 
@@ -95,7 +99,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className="rounded-md px-2 py-2.5 text-sm font-medium text-navy-700 hover:bg-navy-50"
               >
-                {item.label}
+                {t(`nav.${item.key}`)}
               </Link>
             ))}
             <Link
@@ -103,10 +107,11 @@ export function Header() {
               onClick={() => setOpen(false)}
               className="rounded-md px-2 py-2.5 text-sm font-medium text-navy-700 hover:bg-navy-50"
             >
-              Member login
+              {t("header.memberLogin")}
             </Link>
+            <LocaleSwitcher className="px-2 py-2.5" />
             <Button href="/events" variant="primary" className="mt-2">
-              Register
+              {t("header.register")}
             </Button>
           </Container>
         </nav>

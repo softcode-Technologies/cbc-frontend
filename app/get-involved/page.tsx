@@ -25,7 +25,7 @@ const ways = [
   {
     title: "Partner / Sponsor",
     body: "Help us reach more believers and expand the programme.",
-    href: "#partner",
+    href: "/partners#apply",
     cta: "Partner with us",
   },
   {
