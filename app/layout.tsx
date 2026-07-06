@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
+import { getSiteSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -51,11 +52,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { logo_url } = await getSiteSettings();
+
   return (
     <html lang="en">
       <body>
@@ -66,7 +69,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <I18nProvider>
-          <Header />
+          <Header logoUrl={logo_url} />
           <main id="main">{children}</main>
           <Footer />
         </I18nProvider>

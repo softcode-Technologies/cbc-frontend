@@ -7,6 +7,7 @@ import { apiGet, apiConfigured, unwrap } from "./api";
 export type Mentor = {
   slug: string;
   name: string;
+  photo_url?: string | null;
   role: string;
   expertise: string[];
   bio: string;

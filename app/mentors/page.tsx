@@ -29,7 +29,16 @@ export default async function MentorsPage() {
                 key={m.slug}
                 className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm"
               >
-                <div className="h-16 w-16 rounded-full bg-navy-100" aria-hidden="true" />
+                {m.photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={m.photo_url}
+                    alt={m.name}
+                    className="h-16 w-16 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="h-16 w-16 rounded-full bg-navy-100" aria-hidden="true" />
+                )}
                 <h2 className="mt-4 text-lg font-bold">{m.name}</h2>
                 <p className="text-sm text-gold-600">{m.role}</p>
                 <p className="mt-3 line-clamp-4 text-sm text-navy-700">{m.bio}</p>

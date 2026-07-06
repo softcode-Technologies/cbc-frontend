@@ -84,12 +84,21 @@ export default async function AboutPage() {
           {founder ? (
             <div className="mt-8 grid gap-8 rounded-2xl bg-white p-8 shadow-sm lg:grid-cols-[auto_1fr] lg:p-10">
               <div className="flex flex-col items-center text-center lg:w-48">
-                <div
-                  className="grid h-28 w-28 place-items-center rounded-full bg-navy-800 font-serif text-3xl font-bold text-gold-500"
-                  aria-hidden="true"
-                >
-                  {founder.name.replace(/^Dr\.?\s*/i, "").charAt(0)}
-                </div>
+                {founder.photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={founder.photo_url}
+                    alt={founder.name}
+                    className="h-28 w-28 rounded-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="grid h-28 w-28 place-items-center rounded-full bg-navy-800 font-serif text-3xl font-bold text-gold-500"
+                    aria-hidden="true"
+                  >
+                    {founder.name.replace(/^Dr\.?\s*/i, "").charAt(0)}
+                  </div>
+                )}
                 <p className="mt-4 font-bold text-navy-900">{founder.name}</p>
                 <p className="mt-1 text-sm text-gold-600">{founder.role}</p>
                 <ul className="mt-4 flex flex-wrap justify-center gap-2">

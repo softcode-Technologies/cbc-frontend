@@ -10,7 +10,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { useTranslation } from "@/lib/i18n/I18nProvider";
 import { nav, site } from "@/lib/site";
 
-export function Header() {
+export function Header({ logoUrl }: { logoUrl?: string | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { t } = useTranslation();
@@ -19,9 +19,14 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-navy-100 bg-white/90 backdrop-blur">
       <Container className="flex items-center justify-between py-3">
         <Link href="/" className="flex items-center gap-2" aria-label={site.name}>
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-navy-800 font-serif text-base font-bold text-gold-500">
-            {site.shortName.charAt(0)}
-          </span>
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={logoUrl} alt={site.name} className="h-9 w-auto" />
+          ) : (
+            <span className="grid h-9 w-9 place-items-center rounded-md bg-navy-800 font-serif text-base font-bold text-gold-500">
+              {site.shortName.charAt(0)}
+            </span>
+          )}
           <span className="leading-tight">
             <span className="block text-sm font-bold text-navy-900">
               {site.shortName}
