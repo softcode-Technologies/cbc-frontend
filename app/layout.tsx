@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -34,6 +36,19 @@ export const metadata: Metadata = {
     description: site.mission,
   },
   robots: { index: true, follow: true },
+  applicationName: site.name,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: site.shortName,
+  },
+};
+
+// PWA theme colour drives the browser/OS chrome when the app is installed.
+export const viewport: Viewport = {
+  themeColor: "#003399",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -50,10 +65,13 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <I18nProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </I18nProvider>
         <CookieConsent />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

@@ -27,16 +27,19 @@ export const site = {
   },
 };
 
+// `label` is the English default (used as a fallback); `key` maps to the i18n
+// dictionaries under `nav.*` so the same list drives every language.
 export const nav = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Programmes", href: "/programmes" },
-  { label: "Learn", href: "/learn" },
-  { label: "Events", href: "/events" },
-  { label: "Mentors", href: "/mentors" },
-  { label: "Resources", href: "/resources" },
-  { label: "Get Involved", href: "/get-involved" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/", key: "home" },
+  { label: "About", href: "/about", key: "about" },
+  { label: "Programmes", href: "/programmes", key: "programmes" },
+  { label: "Learn", href: "/learn", key: "learn" },
+  { label: "Events", href: "/events", key: "events" },
+  { label: "Mentors", href: "/mentors", key: "mentors" },
+  { label: "Resources", href: "/resources", key: "resources" },
+  { label: "Partners", href: "/partners", key: "partners" },
+  { label: "Get Involved", href: "/get-involved", key: "getInvolved" },
+  { label: "Contact", href: "/contact", key: "contact" },
 ];
 
 export const coreObjectives = [

@@ -6,8 +6,12 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { PageHero } from "@/components/PageHero";
 import { getToken } from "@/lib/auth";
-import { getCourseAuthed, type Course } from "@/lib/courses";
-import { completeCourse } from "@/lib/certificates";
+import {
+  getCourseAuthed,
+  setLessonComplete,
+  type Course,
+  type CourseProgress,
+} from "@/lib/courses";
 
 export default function CoursePage({
   params,
@@ -19,20 +23,7 @@ export default function CoursePage({
   const [course, setCourse] = useState<Course | null>(null);
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [certNumber, setCertNumber] = useState<string | null>(null);
-  const [completing, setCompleting] = useState(false);
-
-  async function onComplete() {
-    setCompleting(true);
-    try {
-      const number = await completeCourse(slug);
-      setCertNumber(number);
-    } catch {
-      /* ignore — button stays available to retry */
-    } finally {
-      setCompleting(false);
-    }
-  }
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!getToken()) {
@@ -42,6 +33,10 @@ export default function CoursePage({
     getCourseAuthed(slug)
       .then((c) => {
         setCourse(c);
+        // Resume: open the first lesson that isn't complete yet.
+        const lessons = c.lessons ?? [];
+        const firstIncomplete = lessons.findIndex((l) => !l.completed);
+        setActive(firstIncomplete === -1 ? 0 : firstIncomplete);
         setStatus("ready");
       })
       .catch((e) => {
@@ -52,6 +47,25 @@ export default function CoursePage({
         }
       });
   }, [slug, router]);
+
+  async function onToggleLesson(lessonSlug: string, next: boolean) {
+    if (!course) return;
+    setSaving(true);
+    try {
+      const progress: CourseProgress = await setLessonComplete(slug, lessonSlug, next);
+      setCourse((prev) => {
+        if (!prev) return prev;
+        const lessons = (prev.lessons ?? []).map((l) =>
+          l.slug === lessonSlug ? { ...l, completed: next } : l
+        );
+        return { ...prev, lessons, progress };
+      });
+    } catch {
+      /* leave state unchanged so the member can retry */
+    } finally {
+      setSaving(false);
+    }
+  }
 
   if (status === "loading") {
     return <Container className="py-28 text-center text-navy-600">Loading course…</Container>;
@@ -69,14 +83,41 @@ export default function CoursePage({
 
   const lessons = course.lessons ?? [];
   const lesson = lessons[active];
+  const progress = course.progress;
+  const percent = progress?.percent ?? 0;
+  const courseCompleted = progress?.course_completed ?? false;
 
   return (
     <>
       <PageHero eyebrow={course.category ?? "Course"} title={course.title} />
       <section className="py-12">
         <Container className="grid gap-8 lg:grid-cols-[260px_1fr]">
-          {/* Lesson list */}
+          {/* Lesson list + progress */}
           <nav aria-label="Lessons" className="h-fit rounded-2xl border border-navy-100 bg-white p-3">
+            {progress && lessons.length > 0 && (
+              <div className="px-2 pb-3">
+                <div className="flex items-center justify-between text-xs font-medium text-navy-600">
+                  <span>Your progress</span>
+                  <span>{percent}%</span>
+                </div>
+                <div
+                  className="mt-1.5 h-2 overflow-hidden rounded-full bg-navy-100"
+                  role="progressbar"
+                  aria-valuenow={percent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label="Course progress"
+                >
+                  <div
+                    className="h-full rounded-full bg-gold-500 transition-all"
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+                <p className="mt-1 text-xs text-navy-500">
+                  {progress.completed} of {progress.total} lessons complete
+                </p>
+              </div>
+            )}
             <p className="px-2 py-1 text-xs font-semibold uppercase tracking-widest text-navy-500">
               Lessons
             </p>
@@ -86,16 +127,30 @@ export default function CoursePage({
                   <button
                     type="button"
                     onClick={() => setActive(i)}
-                    className={`w-full rounded-md px-3 py-2 text-left text-sm ${
+                    className={`flex w-full items-start gap-2 rounded-md px-3 py-2 text-left text-sm ${
                       i === active
                         ? "bg-navy-50 font-semibold text-navy-900"
                         : "text-navy-700 hover:bg-navy-50"
                     }`}
                   >
-                    <span className="text-gold-600">{i + 1}.</span> {l.title}
-                    {l.duration && (
-                      <span className="block text-xs text-navy-500">{l.duration}</span>
-                    )}
+                    <span
+                      className={`mt-0.5 grid h-4 w-4 flex-shrink-0 place-items-center rounded-full text-[10px] ${
+                        l.completed
+                          ? "bg-gold-500 text-navy-900"
+                          : "border border-navy-200 text-transparent"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                    <span>
+                      <span className="text-gold-600">{i + 1}.</span> {l.title}
+                      {l.duration && (
+                        <span className="block text-xs font-normal text-navy-500">
+                          {l.duration}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               ))}
@@ -123,6 +178,23 @@ export default function CoursePage({
                     <p key={i}>{p}</p>
                   ))}
                 </div>
+
+                {/* Per-lesson completion toggle */}
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => onToggleLesson(lesson.slug, !lesson.completed)}
+                    disabled={saving}
+                    className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold disabled:opacity-60 ${
+                      lesson.completed
+                        ? "border border-navy-100 text-navy-700 hover:bg-navy-50"
+                        : "bg-gold-500 text-navy-900 hover:bg-gold-600 hover:text-white"
+                    }`}
+                  >
+                    {lesson.completed ? "✓ Completed — mark as not done" : "Mark lesson complete"}
+                  </button>
+                </div>
+
                 <div className="mt-8 flex justify-between">
                   <button
                     type="button"
@@ -145,32 +217,19 @@ export default function CoursePage({
             ) : (
               <p className="text-navy-600">This course has no lessons yet.</p>
             )}
-            <div className="mt-10 rounded-2xl border border-navy-100 bg-navy-50 p-6">
-              {certNumber ? (
+
+            {courseCompleted && (
+              <div className="mt-10 rounded-2xl border border-gold-400 bg-gold-50 p-6">
                 <p className="text-sm font-semibold text-navy-800">
-                  🎓 Course complete! Your certificate is ready —{" "}
+                  🎓 Course complete! You&apos;ve finished every lesson and earned a
+                  certificate —{" "}
                   <Link href="/certificates" className="text-gold-600 underline">
-                    view it here
+                    view your certificates
                   </Link>
                   .
                 </p>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm text-navy-700">
-                    Finished all lessons? Mark this course complete to earn your
-                    certificate.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onComplete}
-                    disabled={completing}
-                    className="rounded-md bg-gold-500 px-4 py-2 text-sm font-semibold text-navy-900 hover:bg-gold-600 hover:text-white disabled:opacity-60"
-                  >
-                    {completing ? "Issuing…" : "Mark course complete"}
-                  </button>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
 
             <Link href="/learn" className="mt-6 inline-block text-sm font-semibold text-gold-600">
               ← All courses

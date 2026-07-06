@@ -11,6 +11,15 @@ export type Lesson = {
   body: string | null;
   video_url: string | null;
   duration: string | null;
+  completed?: boolean;
+};
+
+export type CourseProgress = {
+  total: number;
+  completed: number;
+  percent: number;
+  course_completed: boolean;
+  certificate_number?: string | null;
 };
 
 export type Course = {
@@ -21,6 +30,18 @@ export type Course = {
   summary: string | null;
   lessons_count?: number;
   lessons?: Lesson[];
+  progress?: CourseProgress;
+};
+
+/** Per-course progress summary for the member dashboard (started courses). */
+export type ProgressSummary = {
+  slug: string;
+  title: string;
+  category: string | null;
+  total: number;
+  completed: number;
+  percent: number;
+  last_activity: string | null;
 };
 
 const sampleCourses: Course[] = [
@@ -45,18 +66,51 @@ export async function getCourses(): Promise<Course[]> {
   }
 }
 
+const apiBase = () => process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
+
+function authHeaders(extra: Record<string, string> = {}) {
+  const token = getToken();
+  return {
+    Accept: "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extra,
+  };
+}
+
 /** Member-only course detail — client-side (needs the Bearer token). */
 export async function getCourseAuthed(slug: string): Promise<Course> {
-  const base = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
-  const token = getToken();
-  const res = await fetch(`${base}/api/courses/${slug}`, {
-    headers: {
-      Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+  const res = await fetch(`${apiBase()}/api/courses/${slug}`, {
+    headers: authHeaders(),
   });
   if (res.status === 401) throw new Error("unauthorized");
   if (!res.ok) throw new Error(`Failed to load course (${res.status})`);
   const json = await res.json();
-  return (json.data ?? json) as Course;
+  const course = (json.data ?? json) as Course;
+  // Progress rides alongside `data` on the response (see CourseController@show).
+  if (json.progress) course.progress = json.progress as CourseProgress;
+  return course;
+}
+
+/** Mark / unmark a single lesson complete. Returns the updated course progress. */
+export async function setLessonComplete(
+  courseSlug: string,
+  lessonSlug: string,
+  completed: boolean
+): Promise<CourseProgress> {
+  const res = await fetch(
+    `${apiBase()}/api/courses/${courseSlug}/lessons/${lessonSlug}/complete`,
+    { method: completed ? "POST" : "DELETE", headers: authHeaders() }
+  );
+  if (res.status === 401) throw new Error("unauthorized");
+  if (!res.ok) throw new Error(`Could not update progress (${res.status})`);
+  return (await res.json()).progress as CourseProgress;
+}
+
+/** Cross-course progress for the dashboard (only courses the member started). */
+export async function getProgress(): Promise<ProgressSummary[]> {
+  const res = await fetch(`${apiBase()}/api/me/progress`, {
+    headers: authHeaders(),
+  });
+  if (!res.ok) throw new Error("unauthorized");
+  return (await res.json()).data ?? [];
 }
