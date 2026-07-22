@@ -89,11 +89,13 @@ export default async function AboutPage() {
                   <img
                     src={founder.photo_url}
                     alt={founder.name}
-                    className="aspect-[3/4] w-44 rounded-2xl object-cover object-top shadow-md sm:w-52 lg:w-56"
+                    width={671}
+                    height={956}
+                    className="h-auto w-40 rounded-2xl object-contain shadow-md sm:w-48 lg:w-full lg:max-w-[224px]"
                   />
                 ) : (
                   <div
-                    className="grid aspect-[3/4] w-44 place-items-center rounded-2xl bg-navy-800 font-serif text-5xl font-bold text-gold-500 sm:w-52 lg:w-56"
+                    className="grid aspect-[671/956] w-40 place-items-center rounded-2xl bg-navy-800 font-serif text-5xl font-bold text-gold-500 sm:w-48 lg:w-full lg:max-w-[224px]"
                     aria-hidden="true"
                   >
                     {founder.name.replace(/^Dr\.?\s*/i, "").charAt(0)}
