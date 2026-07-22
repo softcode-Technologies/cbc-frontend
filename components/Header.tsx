@@ -17,7 +17,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-navy-100 bg-white/90 backdrop-blur">
-      <Container className="flex items-center justify-between py-3">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-5 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2"
@@ -41,9 +41,10 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
           </span>
         </Link>
 
-        {/* Desktop nav */}
+        {/* Desktop nav — flex-1 middle region; scrolls internally as a safety
+            net on tighter widths instead of overlapping brand/actions. */}
         <nav
-          className="mx-2 hidden min-w-0 items-center justify-center gap-0.5 xl:flex"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 overflow-x-auto xl:flex [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           aria-label="Primary"
         >
           {nav.map((item) => {
@@ -55,7 +56,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium ${
+                className={`whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium ${
                   active
                     ? "text-gold-600"
                     : "text-navy-700 hover:text-navy-900"
@@ -98,7 +99,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
             )}
           </svg>
         </button>
-      </Container>
+      </div>
 
       {/* Mobile nav */}
       {open && (
