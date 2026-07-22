@@ -85,13 +85,15 @@ export default async function AboutPage() {
             <div className="mt-8 grid gap-8 rounded-2xl bg-white p-8 shadow-sm lg:grid-cols-[auto_1fr] lg:p-10">
               <div className="flex flex-col items-center text-center lg:w-56">
                 {founder.photo_url ? (
+                  // Explicit source aspect ratio (671×956) so the full portrait
+                  // shows with zero cropping at every responsive width.
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={founder.photo_url}
                     alt={founder.name}
                     width={671}
                     height={956}
-                    className="h-auto w-40 rounded-2xl object-contain shadow-md sm:w-48 lg:w-full lg:max-w-[224px]"
+                    className="aspect-[671/956] w-40 rounded-2xl object-cover shadow-md sm:w-48 lg:w-full lg:max-w-[224px]"
                   />
                 ) : (
                   <div
