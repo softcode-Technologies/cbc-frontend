@@ -18,27 +18,34 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
   return (
     <header className="sticky top-0 z-50 border-b border-navy-100 bg-white/90 backdrop-blur">
       <Container className="flex items-center justify-between py-3">
-        <Link href="/" className="flex items-center gap-2" aria-label={site.name}>
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2"
+          aria-label={site.name}
+        >
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoUrl} alt={site.name} className="h-9 w-auto" />
+            <img src={logoUrl} alt={site.name} className="h-9 w-auto max-w-[140px] object-contain" />
           ) : (
             <span className="grid h-9 w-9 place-items-center rounded-md bg-navy-800 font-serif text-base font-bold text-gold-500">
               {site.shortName.charAt(0)}
             </span>
           )}
           <span className="leading-tight">
-            <span className="block text-sm font-bold text-navy-900">
+            <span className="block whitespace-nowrap text-sm font-bold text-navy-900">
               {site.shortName}
             </span>
-            <span className="hidden text-[11px] text-navy-600 sm:block">
+            <span className="hidden whitespace-nowrap text-[11px] text-navy-600 sm:block">
               {site.name}
             </span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav
+          className="mx-2 hidden min-w-0 items-center justify-center gap-0.5 xl:flex"
+          aria-label="Primary"
+        >
           {nav.map((item) => {
             const active =
               item.href === "/"
@@ -48,7 +55,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-md px-3 py-2 text-sm font-medium ${
+                className={`whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium ${
                   active
                     ? "text-gold-600"
                     : "text-navy-700 hover:text-navy-900"
@@ -60,7 +67,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LocaleSwitcher />
           <NotificationBell />
           <Link
@@ -77,7 +84,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="rounded-md p-2 text-navy-800 lg:hidden"
+          className="rounded-md p-2 text-navy-800 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
@@ -95,7 +102,7 @@ export function Header({ logoUrl }: { logoUrl?: string | null }) {
 
       {/* Mobile nav */}
       {open && (
-        <nav id="mobile-nav" className="border-t border-navy-100 bg-white lg:hidden" aria-label="Mobile">
+        <nav id="mobile-nav" className="border-t border-navy-100 bg-white xl:hidden" aria-label="Mobile">
           <Container className="flex flex-col py-2">
             {nav.map((item) => (
               <Link
