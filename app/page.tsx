@@ -6,13 +6,21 @@ import { site, coreObjectives } from "@/lib/site";
 import { tracks } from "@/lib/programmes";
 import { getEvents } from "@/lib/events";
 import { getTestimonials } from "@/lib/testimonials";
+import { getSiteSettings } from "@/lib/settings";
 
 export default async function HomePage() {
-  const [events, testimonials] = await Promise.all([
+  const [events, testimonials, settings] = await Promise.all([
     getEvents(),
     getTestimonials(),
+    getSiteSettings(),
   ]);
   const nextEvent = events.find((e) => e.status === "upcoming");
+  // Hero portrait + masterclass headline come from the admin's Branding
+  // settings, so staff can swap the photo or wording without a deploy.
+  const heroTitle = settings.hero_title;
+  const heroSubtitle = settings.hero_subtitle;
+  const heroImage = settings.hero_image_url;
+  const showHeroFeature = Boolean(heroImage || heroTitle || heroSubtitle);
 
   return (
     <>
@@ -28,30 +36,63 @@ export default async function HomePage() {
           aria-hidden="true"
         />
         <Container className="relative py-20 sm:py-28">
-          <div className="max-w-3xl">
-            <p className="mb-4 inline-block rounded-full border border-gold-500/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-400">
-              {site.programme}
-            </p>
-            <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl text-white">
-              {site.motto}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-navy-100/90">
-              {site.vision}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/events" variant="primary">
-                Register for the next seminar
-              </Button>
-              <Button href="/programmes" variant="ghost">
-                Explore the programmes
-              </Button>
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_auto]">
+            <div className="max-w-3xl">
+              <p className="mb-4 inline-block rounded-full border border-gold-500/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-400">
+                {site.programme}
+              </p>
+              <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl text-white">
+                {site.motto}
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg text-navy-100/90">
+                {site.vision}
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/events" variant="primary">
+                  Register for the next seminar
+                </Button>
+                <Button href="/programmes" variant="ghost">
+                  Explore the programmes
+                </Button>
+              </div>
+              <p className="mt-10 max-w-xl border-l-2 border-gold-500 pl-4 text-sm italic text-navy-100/80">
+                &ldquo;{site.scripture.text}&rdquo;
+                <span className="mt-1 block not-italic font-semibold text-gold-400">
+                  — {site.scripture.ref}
+                </span>
+              </p>
             </div>
-            <p className="mt-10 max-w-xl border-l-2 border-gold-500 pl-4 text-sm italic text-navy-100/80">
-              &ldquo;{site.scripture.text}&rdquo;
-              <span className="mt-1 block not-italic font-semibold text-gold-400">
-                — {site.scripture.ref}
-              </span>
-            </p>
+
+            {showHeroFeature && (
+              <figure className="mx-auto w-full max-w-xs text-center lg:mx-0 lg:w-72">
+                {heroImage && (
+                  // Explicit source aspect ratio (671×956) so the full portrait
+                  // shows with no cropping at every responsive width.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={heroImage}
+                    alt={heroSubtitle ? `${heroSubtitle.replace(/^with\s+/i, "")}` : "Founder"}
+                    width={671}
+                    height={956}
+                    className="aspect-[671/956] w-full rounded-2xl border border-gold-500/30 object-cover shadow-2xl"
+                  />
+                )}
+                {(heroTitle || heroSubtitle) && (
+                  <figcaption className={heroImage ? "mt-5" : undefined}>
+                    {heroTitle && (
+                      <p className="text-xl font-bold leading-snug text-white">
+                        {heroTitle}
+                      </p>
+                    )}
+                    {heroSubtitle && (
+                      <p className="mt-1 text-sm font-semibold uppercase tracking-widest text-gold-400">
+                        {heroSubtitle}
+                      </p>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            )}
           </div>
         </Container>
       </section>
