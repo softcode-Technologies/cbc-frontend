@@ -19,7 +19,7 @@ const samplePosts: Post[] = [
     slug: "sample-resource",
     title: "Resources coming soon",
     category: "General",
-    author: "Career Business Catalyst",
+    author: "Career Business Masterclass",
     excerpt:
       "Articles and scripture-anchored insights will be published here. Connect the backend to manage posts from the admin.",
     body: "Articles and scripture-anchored insights will be published here.\n\nConnect the backend API to publish and manage posts from the Filament admin.",

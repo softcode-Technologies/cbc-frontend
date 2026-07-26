@@ -1,5 +1,5 @@
 /*
- * Career Business Catalyst — service worker (Phase 3 PWA).
+ * Career Business Masterclass — service worker (Phase 3 PWA).
  *
  * Goals: make the app installable and resilient on flaky / low-bandwidth
  * connections without ever serving stale member data.

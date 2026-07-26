@@ -8,7 +8,7 @@ import { getEvents, type KwlaEvent } from "@/lib/events";
 export const metadata: Metadata = {
   title: "Events & Seminars",
   description:
-    "Upcoming and past Career Business Catalyst seminars, with registration for online, in-person, and hybrid sessions.",
+    "Upcoming and past Career Business Masterclass seminars, with registration for online, in-person, and hybrid sessions.",
 };
 
 function EventCard({ event }: { event: KwlaEvent }) {

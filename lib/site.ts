@@ -2,8 +2,8 @@
 // from here too, so keep this the single source of truth.
 
 export const site = {
-  name: "Career Business Catalyst",
-  shortName: "CBC",
+  name: "Career Business Masterclass",
+  shortName: "CBM",
   programme: "Church Business and Career Empowerment Seminar",
   motto: "Building Careers, Growing Businesses, Advancing God's Kingdom",
   scripture: {

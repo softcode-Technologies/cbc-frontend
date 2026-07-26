@@ -8,7 +8,7 @@ import { RequestMentorButton } from "@/components/RequestMentorButton";
 export const metadata: Metadata = {
   title: "Mentors & Speakers",
   description:
-    "Meet the experienced professionals and business leaders who mentor and speak at Career Business Catalyst.",
+    "Meet the experienced professionals and business leaders who mentor and speak at Career Business Masterclass.",
 };
 
 export default async function MentorsPage() {

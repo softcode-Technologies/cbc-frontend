@@ -6,7 +6,7 @@ import { getEvents } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Register",
-  description: "Register for an upcoming Career Business Catalyst seminar.",
+  description: "Register for an upcoming Career Business Masterclass seminar.",
 };
 
 export default async function RegisterPage() {

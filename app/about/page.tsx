@@ -21,7 +21,7 @@ export default async function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Faith and excellence, working together"
-        intro="Career Business Catalyst equips believers to thrive professionally and financially while advancing God's Kingdom."
+        intro="Career Business Masterclass equips believers to thrive professionally and financially while advancing God's Kingdom."
       />
 
       <section className="py-16">
@@ -78,7 +78,7 @@ export default async function AboutPage() {
           <SectionHeading
             eyebrow="Leadership"
             title="Meet the Founder"
-            intro="The vision behind Career Business Catalyst."
+            intro="The vision behind Career Business Masterclass."
           />
 
           {founder ? (

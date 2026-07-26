@@ -37,7 +37,7 @@ export const events: KwlaEvent[] = [
   },
   {
     slug: "launch-conference-2026",
-    title: "Career Business Catalyst Launch Conference",
+    title: "Career Business Masterclass Launch Conference",
     date: "2026-03-22T10:00:00Z",
     location: "Main Campus Auditorium",
     mode: "In-person",

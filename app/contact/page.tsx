@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Career Business Catalyst.",
+  description: "Get in touch with Career Business Masterclass.",
 };
 
 export default function ContactPage() {

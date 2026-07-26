@@ -7,7 +7,7 @@ import { getPartners, tierMeta, type Partner } from "@/lib/partners";
 export const metadata: Metadata = {
   title: "Partners & Sponsors",
   description:
-    "The organisations partnering with and sponsoring Career Business Catalyst to empower believers in business, career, and leadership. Become a partner.",
+    "The organisations partnering with and sponsoring Career Business Masterclass to empower believers in business, career, and leadership. Become a partner.",
 };
 
 // ISR: refresh the partner wall periodically as staff publish new sponsors.

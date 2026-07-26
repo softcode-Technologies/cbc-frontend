@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: site.mission,
   keywords: [
     "Christian career development",
-    "career business catalyst",
+    "career business masterclass",
     "entrepreneurship",
     "financial empowerment",
     "mentorship",

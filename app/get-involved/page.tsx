@@ -6,7 +6,7 @@ import { SimpleForm } from "@/components/SimpleForm";
 export const metadata: Metadata = {
   title: "Get Involved",
   description:
-    "Register, volunteer, partner or sponsor, donate, and join the newsletter to support Career Business Catalyst's mission.",
+    "Register, volunteer, partner or sponsor, donate, and join the newsletter to support Career Business Masterclass's mission.",
 };
 
 const ways = [

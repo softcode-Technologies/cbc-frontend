@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Career Business Catalyst collects, uses, and protects your personal data.",
+  description: "How Career Business Masterclass collects, uses, and protects your personal data.",
 };
 
 export default function PrivacyPage() {
