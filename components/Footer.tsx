@@ -3,10 +3,15 @@
 import Link from "next/link";
 import { Container } from "./Container";
 import { useTranslation } from "@/lib/i18n/I18nProvider";
-import { nav, site } from "@/lib/site";
+import { usePathname } from "next/navigation";
+import { isBareLayout, nav, site } from "@/lib/site";
 
 export function Footer() {
   const { t } = useTranslation();
+  const pathname = usePathname();
+
+  // Landing pages ship their own minimal footer.
+  if (isBareLayout(pathname)) return null;
 
   return (
     <footer className="mt-20 bg-navy-900 text-navy-100">

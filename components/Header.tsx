@@ -8,12 +8,15 @@ import { Button } from "./Button";
 import { NotificationBell } from "./NotificationBell";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { useTranslation } from "@/lib/i18n/I18nProvider";
-import { nav, site } from "@/lib/site";
+import { isBareLayout, nav, site } from "@/lib/site";
 
 export function Header({ logoUrl }: { logoUrl?: string | null }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { t } = useTranslation();
+
+  // Marketing landing pages are deliberately chrome-free.
+  if (isBareLayout(pathname)) return null;
 
   return (
     <header className="sticky top-0 z-50 border-b border-navy-100 bg-white/90 backdrop-blur">

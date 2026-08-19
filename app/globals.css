@@ -31,3 +31,72 @@
     @apply mb-4 leading-relaxed text-navy-700;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Marketing landing pages (/lp/[slug]). Namespaced with .lp-* so none of this
+   leaks into the main site.
+   ------------------------------------------------------------------------ */
+@layer components {
+  /* Deep brand gradient with two soft light sources behind it. */
+  .lp-hero-bg {
+    background-color: #001f5e;
+    background-image:
+      radial-gradient(60rem 40rem at 78% 6%, rgba(230, 255, 42, 0.16), transparent 62%),
+      radial-gradient(48rem 34rem at 8% 92%, rgba(10, 69, 176, 0.75), transparent 60%),
+      linear-gradient(160deg, #002774 0%, #001f5e 48%, #00164a 100%);
+  }
+
+  /* Faint grid so the large dark areas keep some texture. */
+  .lp-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Headline accent — brand yellow→lime sweep on the emphasised phrase. */
+  .lp-gradient-text {
+    background-image: linear-gradient(100deg, #ffe600 0%, #e6ff2a 55%, #ffe600 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lp-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .lp-reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lp-pulse {
+    animation: lp-pulse 1.8s ease-in-out infinite;
+  }
+  .lp-float {
+    animation: lp-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes lp-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+@keyframes lp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-reveal { transform: none; }
+  .lp-pulse, .lp-float { animation: none; }
+}

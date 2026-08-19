@@ -42,6 +42,18 @@ export const nav = [
   { label: "Contact", href: "/contact", key: "contact" },
 ];
 
+// Standalone marketing/campaign pages render without the site header, footer
+// or nav so nothing competes with their single call to action. Header and
+// Footer both consult this, which keeps the root layout untouched (and every
+// other page statically rendered).
+const bareLayoutPrefixes = ["/lp"];
+
+export function isBareLayout(pathname: string): boolean {
+  return bareLayoutPrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+}
+
 export const coreObjectives = [
   "Empower members with practical career development skills.",
   "Promote entrepreneurship and business growth among members.",
