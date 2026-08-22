@@ -35,34 +35,48 @@
 /* ---------------------------------------------------------------------------
    Marketing landing pages (/lp/[slug]). Namespaced with .lp-* so none of this
    leaks into the main site.
+
+   The palette is deliberately light: the owner found the original deep-navy
+   bands heavy on the eyes, so the brand blue now carries the type and the
+   accents while the backgrounds stay soft.
    ------------------------------------------------------------------------ */
 @layer components {
-  /* Deep brand gradient with two soft light sources behind it. */
+  /* Hero / closing band — white with two very soft brand washes. */
   .lp-hero-bg {
-    background-color: #001f5e;
+    background-color: #ffffff;
     background-image:
-      radial-gradient(60rem 40rem at 78% 6%, rgba(230, 255, 42, 0.16), transparent 62%),
-      radial-gradient(48rem 34rem at 8% 92%, rgba(10, 69, 176, 0.75), transparent 60%),
-      linear-gradient(160deg, #002774 0%, #001f5e 48%, #00164a 100%);
+      radial-gradient(52rem 34rem at 84% -8%, rgba(255, 230, 0, 0.22), transparent 62%),
+      radial-gradient(44rem 32rem at 2% 104%, rgba(0, 51, 153, 0.1), transparent 62%),
+      linear-gradient(180deg, #f5f9ff 0%, #ffffff 55%, #f8fbff 100%);
   }
 
-  /* Faint grid so the large dark areas keep some texture. */
+  /* Warm neutral for alternating sections. */
+  .lp-cream {
+    background-color: #fffdf4;
+  }
+
+  /* Cool neutral for alternating sections. */
+  .lp-soft {
+    background-color: #f5f8ff;
+  }
+
+  /* Faint grid so the large flat areas keep some texture. */
   .lp-grid::before {
     content: "";
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(0, 31, 94, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 31, 94, 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 100%);
-    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 25%, transparent 100%);
     pointer-events: none;
   }
 
-  /* Headline accent — brand yellow→lime sweep on the emphasised phrase. */
+  /* Headline accent — royal-blue sweep, legible on the light backgrounds. */
   .lp-gradient-text {
-    background-image: linear-gradient(100deg, #ffe600 0%, #e6ff2a 55%, #ffe600 100%);
+    background-image: linear-gradient(100deg, #003399 0%, #0a45b0 50%, #002774 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
